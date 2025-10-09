@@ -1,0 +1,1 @@
+fastapi\nuvicorn\npydantic\npython-multipart\nfaiss-cpu\nopenai\nsqlalchemy\npsycopg2-binary\npython-dotenv
