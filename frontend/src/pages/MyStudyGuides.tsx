@@ -16,7 +16,7 @@ import {
   DialogActions,
   CircularProgress
 } from '@mui/material'
-import { Search, Delete, Visibility } from '@mui/icons-material'
+import { Search, Visibility } from '@mui/icons-material'
 import ReactMarkdown from 'react-markdown'
 import axios from 'axios'
 
