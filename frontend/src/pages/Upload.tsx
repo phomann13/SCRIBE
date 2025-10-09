@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Box, Button, Card, CardContent, Stack, Typography, Alert, LinearProgress } from '@mui/material'
-import { CloudUpload } from '@mui/icons-material'
+import { Box, Button, Card, CardContent, Stack, Typography, Alert, LinearProgress, FormControlLabel, Checkbox } from '@mui/material'
+import { CloudUpload, Warning } from '@mui/icons-material'
 import axios from 'axios'
 
 type IngestResponse = {
@@ -12,6 +12,7 @@ function Upload() {
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<IngestResponse | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [copyrightConfirmed, setCopyrightConfirmed] = useState(false)
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setFiles(event.target.files)
@@ -50,6 +51,38 @@ function Upload() {
   return (
     <Stack spacing={3}>
       <Typography variant="h5">Upload Documents</Typography>
+      
+      <Alert 
+        severity="warning" 
+        icon={<Warning />}
+        sx={{ 
+          backgroundColor: '#fff3cd',
+          border: '1px solid #ffeaa7',
+          '& .MuiAlert-icon': {
+            color: '#856404'
+          }
+        }}
+      >
+        <Typography variant="subtitle2" sx={{ fontWeight: 'bold', mb: 1 }}>
+          ⚠️ Copyright & Licensing Notice
+        </Typography>
+        <Typography variant="body2" sx={{ mb: 1 }}>
+          <strong>Important:</strong> Only upload documents for which you have proper rights and permissions.
+        </Typography>
+        <Typography variant="body2" sx={{ mb: 1 }}>
+          <strong>Do NOT upload:</strong>
+        </Typography>
+        <Box component="ul" sx={{ mt: 0, mb: 1, pl: 2 }}>
+          <li>Copyrighted materials without explicit permission</li>
+          <li>Licensed content (textbooks, articles, etc.) without proper authorization</li>
+          <li>Proprietary or confidential documents</li>
+          <li>Materials owned by others without consent</li>
+        </Box>
+        <Typography variant="body2">
+          <strong>You are responsible</strong> for ensuring you have the legal right to upload and process any documents. 
+          SCRIBE is intended for your own study materials and properly licensed content only.
+        </Typography>
+      </Alert>
       
       <Card>
         <CardContent>
@@ -97,10 +130,25 @@ function Upload() {
               </Box>
             )}
             
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={copyrightConfirmed}
+                  onChange={(e) => setCopyrightConfirmed(e.target.checked)}
+                  color="warning"
+                />
+              }
+              label={
+                <Typography variant="body2">
+                  I confirm that I have the legal right to upload these documents and they comply with copyright and licensing requirements.
+                </Typography>
+              }
+            />
+            
             <Button
               variant="contained"
               onClick={handleUpload}
-              disabled={!files || files.length === 0 || loading}
+              disabled={!files || files.length === 0 || loading || !copyrightConfirmed}
               fullWidth
             >
               {loading ? 'Processing...' : 'Upload & Process'}
